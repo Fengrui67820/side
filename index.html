@@ -34,7 +34,7 @@ main { margin-top: calc(-1 * var(--header-height)); }
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: 100svh;
+  min-height: calc(100svh / var(--page-scale, 1));
   padding-block: calc(var(--header-height) + 2rem) clamp(2rem, 6svh, 5rem);
   background: #c7d6e4;
 }

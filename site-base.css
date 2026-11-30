@@ -67,6 +67,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid #425b83; outline-offs
 .languages button { cursor: pointer; border: 0; background: transparent; min-height: 44px; padding: .4rem .45rem; }
 .languages [aria-pressed="true"] { color: #333; font-weight: 400; }
 
+@media screen and (min-width: 1081px) and (hover: hover) and (pointer: fine) {
+  @supports (zoom: .75) {
+    html {
+      --page-scale: .75;
+      zoom: var(--page-scale);
+    }
+  }
+}
 @media (max-width: 1080px) {
   :root { --header-height: 112px; }
   .bar { grid-template-columns: 1fr auto; gap: .125rem 1rem; padding-block: .4rem; }
