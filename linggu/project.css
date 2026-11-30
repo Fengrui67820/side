@@ -1,0 +1,295 @@
+/*! tailwindcss v4.1.18 | MIT License | https://tailwindcss.com */
+@layer theme {
+  :root, :host {
+    --spacing: 0.25rem;
+  }
+}
+@layer utilities {
+  .m-0 {
+    margin: calc(var(--spacing) * 0);
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .table {
+    display: table;
+  }
+  .list-none {
+    list-style-type: none;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  .gap-8 {
+    gap: calc(var(--spacing) * 8);
+  }
+  .p-0 {
+    padding: calc(var(--spacing) * 0);
+  }
+  .min-\[620px\]\:grid-cols-2 {
+    @media (width >= 620px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .min-\[720px\]\:grid-cols-2 {
+    @media (width >= 720px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+.linggu-page {
+  --linggu-ink: #29466f;
+  --linggu-text: #33465d;
+  --linggu-muted: #5c6b7f;
+  --linggu-line: #dfe6ef;
+  background: #f6f8fb;
+}
+.linggu-heading {
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.linggu-heading h2, .linggu-page .linggu-section-title {
+  color: #243145;
+  font-family: var(--sans);
+  font-weight: 650;
+}
+.linggu-heading p {
+  max-width: 74ch;
+  margin: 0 0 1rem;
+  color: var(--linggu-muted);
+  line-height: 1.7;
+}
+.linggu-honors li {
+  padding: .32rem .7rem;
+  border: 1px solid var(--linggu-line);
+  border-radius: 100px;
+  background: #eaf0f8;
+  color: #405a7d;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.linggu-metric {
+  min-width: 0;
+  padding: clamp(.64rem, 2.15vw, 1.6rem);
+  border: 1px solid var(--linggu-line);
+  border-radius: 12px;
+  background: #fff;
+}
+.linggu-number {
+  color: var(--linggu-ink);
+  font-size: clamp(1.55rem, 4.8vw, 3.8rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.linggu-number span {
+  margin-inline-start: .08em;
+  font-size: .67em;
+}
+.linggu-metric dd {
+  margin: .6rem 0 0;
+  color: var(--linggu-muted);
+  font-size: .88rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.linggu-certificate {
+  width: min(100%, 40rem);
+  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
+  padding: clamp(.6rem, 1.6vw, 1rem);
+  border: 1px solid var(--linggu-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(29 47 73 / .05);
+}
+.linggu-certificate-image {
+  display: block;
+  padding: clamp(.35rem, 1vw, .6rem);
+  border: 1px solid var(--linggu-line);
+  border-radius: 8px;
+  background: #f3f6fa;
+}
+.linggu-certificate-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.linggu-certificate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .3rem 1rem;
+  padding: .8rem .2rem .1rem;
+  color: var(--linggu-muted);
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.linggu-certificate figcaption strong {
+  color: var(--linggu-text);
+  font-weight: 600;
+}
+.linggu-certificate time {
+  white-space: nowrap;
+}
+.linggu-page .case-study + .case-study {
+  margin-top: clamp(4rem, 9vw, 7.5rem);
+}
+.linggu-page .linggu-section-title {
+  margin-bottom: 1.25rem;
+}
+.operations-card {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--linggu-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(29 47 73 / .05);
+}
+.operations-image {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #e4e9f0;
+  border-radius: 8px;
+  background: #f1f3f6;
+}
+.operations-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.operations-image--document img {
+  object-fit: contain;
+}
+.operations-copy {
+  padding: .85rem .2rem .35rem;
+}
+.operations-copy h3 {
+  margin: 0 0 .6rem;
+  color: var(--linggu-text);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.operations-copy p {
+  margin: 0;
+  color: #526074;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+.operations-image--media img {
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: .82;
+  mix-blend-mode: multiply;
+}
+.roadmap-area {
+  align-items: center;
+  margin-top: clamp(4rem, 9vw, 7.5rem);
+  padding-top: clamp(1.4rem, 4vw, 2.8rem);
+  border-top: 1px solid var(--linggu-line);
+}
+.roadmap-poster {
+  width: min(100%, 25rem);
+}
+.roadmap-poster a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--linggu-line);
+  border-radius: 12px;
+  box-shadow: 0 8px 26px rgb(29 47 73 / .07);
+}
+.poster-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.roadmap-content h3 {
+  margin: 0 0 1.4rem;
+  color: #243145;
+  font-size: clamp(1.35rem, 2.35vw, 2rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+.roadmap-list li {
+  position: relative;
+  padding: 0 0 1.6rem 1.2rem;
+}
+.roadmap-list li:last-child {
+  padding-bottom: 0;
+}
+.roadmap-list li::before {
+  content: "";
+  position: absolute;
+  inset-block: .53rem -.53rem;
+  inset-inline-start: .22rem;
+  width: 1px;
+  background: #bdcce0;
+}
+.roadmap-list li:last-child::before {
+  content: none;
+}
+.roadmap-list li::after {
+  content: "";
+  position: absolute;
+  inset-block-start: .34rem;
+  inset-inline-start: 0;
+  width: .48rem;
+  height: .48rem;
+  border-radius: 50%;
+  background: #6c89b1;
+}
+.roadmap-phase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
+  margin: 0 0 .35rem;
+  color: var(--linggu-muted);
+  font-size: .8rem;
+}
+.roadmap-years {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.roadmap-list h4 {
+  margin: 0 0 .35rem;
+  color: var(--linggu-ink);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+.roadmap-list li > p:last-child {
+  margin: 0;
+  color: #526074;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+@media (max-width: 500px) {
+  .linggu-metrics {
+    gap: .45rem;
+  }
+  .linggu-metric dd {
+    font-size: .76rem;
+  }
+}

@@ -1,0 +1,174 @@
+@font-face {
+  font-family: "Portfolio Noto Sans SC";
+  src: url("./fonts/noto-sans-sc-case-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Case Noto Sans SC";
+  src: url("./fonts/noto-sans-sc-case-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Portfolio Allura";
+  src: url("./fonts/allura-moments.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+.case-page {
+  isolation: isolate;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 65% 34rem at 2% 0%, #c0d4ee99, transparent 80%),
+    radial-gradient(ellipse 55% 31rem at 99% 1%, #dcd0ef9c, transparent 84%),
+    linear-gradient(#eef3fa, #f9fafc 43rem, #f3f5f9);
+}
+.case-ambient {
+  position: fixed;
+  z-index: 0;
+  inset: var(--header-height) 0 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.case-ambient::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  background:
+    radial-gradient(ellipse at 12% 32%, #afc9ed82, transparent 37%),
+    radial-gradient(ellipse at 90% 45%, #cbbced7a, transparent 37%),
+    radial-gradient(ellipse at 51% 86%, #b8d7ea69, transparent 40%);
+  opacity: .74;
+  animation: case-aurora 18s ease-in-out -5s infinite alternate;
+}
+@keyframes case-aurora {
+  from { opacity: .55; transform: translate(-8%, 3%) rotate(-7deg) scale(.97); }
+  to { opacity: .9; transform: translate(8%, -8%) rotate(7deg) scale(1.08); }
+}
+.case-star {
+  --star-min: .35;
+  --star-max: .92;
+  position: absolute;
+  inset-inline-start: var(--star-x);
+  inset-block-start: var(--star-y);
+  width: var(--star-size, 8px);
+  aspect-ratio: 1;
+  background: #6e90bf;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: var(--star-min);
+  animation: case-starlight var(--star-period, 7s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+.case-star:nth-child(even) { --star-drift: -18px; background: #8e79bb; }
+.case-star:nth-child(5n) { background: #b988a9; }
+.case-star--faint { --star-min: .1; --star-max: .38; }
+.case-star--dot { clip-path: none; border-radius: 50%; box-shadow: 0 0 5px #abb7d67a; }
+@keyframes case-starlight {
+  0%, 100% { opacity: var(--star-min); transform: translate(0, 6px) scale(.78); }
+  46% { opacity: var(--star-max); transform: translate(var(--star-drift, 16px), -23px) scale(1.2); }
+}
+.case-layout, .case-footer { position: relative; z-index: 1; }
+.case-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, .8fr) minmax(0, 2.2fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  align-items: start;
+  max-width: 1740px;
+  padding-block: clamp(2rem, 5vw, 5.25rem);
+  margin-inline: auto;
+}
+.case-sidebar {
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 1.5rem);
+  max-block-size: calc(100svh - var(--header-height) - 3rem);
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: .2rem 0 .75rem .25rem;
+}
+.case-back { display: inline-flex; min-height: 44px; align-items: center; color: #4f6280; font-size: .9rem; text-decoration: underline; text-underline-offset: .28em; }
+.case-sidebar .eyebrow { margin: .65rem 0; color: #465e7e; letter-spacing: .12em; }
+.case-sidebar h1 {
+  margin: 0 0 1.15rem;
+  font-family: var(--nav-font);
+  font-size: clamp(1.8rem, 3.05vw, 3.2rem);
+  line-height: 1.18;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.case-summary { margin: 0; color: #666; font-size: .9375rem; line-height: 1.8; letter-spacing: .045em; }
+.workflow { margin: clamp(1.5rem, 3vw, 2.8rem) 0 0; }
+.workflow h2 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  margin: 0 0 .95rem;
+  color: #333;
+  font-family: var(--nav-font);
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 300;
+}
+.workflow-signature {
+  color: #546e98;
+  font-family: "Portfolio Allura", "Snell Roundhand", Georgia, cursive;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: .95;
+}
+.workflow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.95rem, 1.5vw, 1.25rem); }
+.step-link {
+  display: grid;
+  grid-template-columns: 2ch 1fr;
+  gap: 1.2rem;
+  align-items: center;
+  min-height: 48px;
+  padding: .6rem .8rem;
+  color: #4a566c;
+  font-size: clamp(1rem, 1.25vw, 1.17rem);
+  letter-spacing: .065em;
+  border-radius: 6px;
+  transition: background-color .16s ease;
+}
+.step-link > span:first-child { font-variant-numeric: tabular-nums; font-size: .87rem; }
+.step-link:hover { background: #edf3fb; }
+.step-link[aria-current="location"] { background: #e7eef9; font-weight: 600; }
+.case-content { min-width: 0; }
+.case-study + .case-study { margin-top: clamp(3.25rem, 9vw, 8rem); }
+.case-study h2 {
+  margin: 0 0 .9rem;
+  color: #333;
+  font-family: "Case Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", var(--sans);
+  font-size: clamp(1.4rem, 2.55vw, 2.3rem);
+  line-height: 1.25;
+  letter-spacing: .025em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.case-intro {
+  max-inline-size: 100%;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  color: #4b576b;
+  font-size: clamp(.875rem, 1.05vw, 1rem);
+  line-height: 1.75;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: #a4b4cc transparent;
+}
+.case-intro:focus-visible { outline: 2px solid #425b83; outline-offset: 3px; }
+.case-footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; color: #536278; font-size: .94rem; border-top: 1px solid #d8e1ef; }
+.case-footer a:hover { text-decoration: underline; }
+@media (max-width: 1060px) {
+  .case-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .case-sidebar { position: static; max-block-size: none; overflow: visible; }
+  .case-summary { max-width: 74ch; }
+  .workflow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .case-star--faint { --star-max: .23; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-ambient::before, .case-star { animation: none; }
+  .step-link { transition: none; }
+}
